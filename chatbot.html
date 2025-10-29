@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Chatbot - LexLearn</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>LexLearn AI Chatbot</h1>
+    <nav>
+      <a href="index.html">Bosh sahifa</a>
+      <a href="fanlar.html">Fanlar</a>
+      <a href="test.html">Testlar</a>
+    </nav>
+  </header>
+
+  <section class="chat-container">
+    <div id="chat-box"></div>
+    <input type="text" id="user-input" placeholder="Savolingizni yozing...">
+    <button onclick="sendMessage()">Yuborish</button>
+  </section>
+
+  <script>
+    const chatBox = document.getElementById('chat-box');
+    const chatbotAnswers = {
+      "konstitutsiya": "O‘zbekiston Respublikasi Konstitutsiyasi 1992-yil 8-dekabrda qabul qilingan.",
+      "jinoyat": "Jinoyat bu qonunda taqiqlangan, ijtimoiy xavfli qilmishdir.",
+      "fuqarolik": "Fuqarolik huquqi – shaxslar o‘rtasidagi mulkiy va shaxsiy nomulkiy munosabatlarni tartibga soladi."
+    };
+
+    function sendMessage() {
+      const input = document.getElementById('user-input');
+      const userText = input.value.trim();
+      if (!userText) return;
+
+      chatBox.innerHTML += `<p class="user"><b>Siz:</b> ${userText}</p>`;
+      input.value = "";
+
+      const lower = userText.toLowerCase();
+      let reply = chatbotAnswers[lower] || "Kechirasiz, bu haqda ma’lumot topilmadi.";
+
+      setTimeout(() => {
+        chatBox.innerHTML += `<p class="bot"><b>Bot:</b> ${reply}</p>`;
+        chatBox.scrollTop = chatBox.scrollHeight;
+      }, 500);
+    }
+  </script>
+</body>
+</html>
